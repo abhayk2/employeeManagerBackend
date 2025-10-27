@@ -1,0 +1,39 @@
+package com.example.abhay.Employee.manager.service;
+
+import com.example.abhay.Employee.manager.exception.UserNotFoundException;
+import com.example.abhay.Employee.manager.model.Employee;
+import com.example.abhay.Employee.manager.repo.EmployeeRepo;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
+import java.util.UUID;
+
+@Service
+public class EmployeeService {
+    private final EmployeeRepo employeeRepo;
+
+    @Autowired
+    public EmployeeService(EmployeeRepo employeeRepo) {
+        this.employeeRepo = employeeRepo;
+    }
+    public Employee addEmployee(Employee employee) {
+        employee.setEmployeeCode(UUID.randomUUID().toString());
+        return employeeRepo.save(employee);
+    }
+    public List<Employee> findAllEmployees() {
+        return employeeRepo.findAll();
+    }
+    public Employee updateEmployee(Employee employee) {
+        return employeeRepo.save(employee);
+    }
+    public Employee findEmployeeById(Long employeeId) throws UserNotFoundException {
+        return employeeRepo.findEmployeeById(employeeId)
+                .orElseThrow(()->new UserNotFoundException("User with id "+employeeId+" was not found"));
+    }
+    @Transactional
+    public void deleteEmployee(Long id) {
+        employeeRepo.deleteEmployeeById(id);
+    }
+}
